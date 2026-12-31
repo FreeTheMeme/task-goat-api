@@ -7,7 +7,7 @@ services:
       - "80:8080"
     environment:
       PORT: 8080
-      DB_URL: "jdbc:mysql://db:3306/glob?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+      DB_URL: "jdbc:mysql://db:3306/TaskGoat?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
       DB_USER: user
       DB_PASSWORD: user
     depends_on:
@@ -19,7 +19,7 @@ services:
     ports:
       - "3306:3306"
     environment:
-      MYSQL_DATABASE: glob
+      MYSQL_DATABASE: TaskGoat
       MYSQL_USER: user
       MYSQL_PASSWORD: user
       MYSQL_ROOT_PASSWORD: root
