@@ -2,8 +2,6 @@ package net.tinlab.task_goat.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
 @Table(name = "tasks")
@@ -33,10 +31,6 @@ public class Task {
     private LocalDateTime dueDate;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    
-    // Relationships
-    @ManyToOne(fetch = FetchType.LAZY)
-    private Team team;
     
     public Task() {
         this.createdAt = LocalDateTime.now();
@@ -92,17 +86,4 @@ public class Task {
     
     public LocalDateTime getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
-    
-    public Team getTeam() { return team; }
-    public void setTeam(Team team) { this.team = team; }
-    
-    @PrePersist
-    protected void initialize() {
-        if (this.createdAt == null) {
-            this.createdAt = LocalDateTime.now();
-        }
-        if (this.updatedAt == null) {
-            this.updatedAt = LocalDateTime.now();
-        }
-    }
 }
