@@ -17,6 +17,8 @@ TaskGoat is a task management backend API built with Spring Boot and MySQL, feat
 Start the API, MySQL database, and Adminer together:
 
 ```sh
+cp .env.example .env
+# Set DB_PASSWORD and DB_ROOT_PASSWORD in .env before deployment.
 docker compose up --build -d
 ```
 
@@ -53,14 +55,19 @@ To run tests:
 
 ## Configuration
 
-The application reads the following environment variables (defaults in [application.properties](src/main/resources/application.properties)):
+Docker Compose reads these variables from `.env` (copy [.env.example](.env.example) to get started). The application reads `PORT`, `DB_URL`, `DB_USER`, and `DB_PASSWORD`; `DB_URL` is built by Compose from the database service name and `DB_NAME`.
 
 | Variable | Default (Local) | Docker Compose Value | Description |
 | --- | --- | --- | --- |
-| `DB_URL` | `jdbc:mysql://localhost:3306/TaskGoat?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC` | `jdbc:mysql://db:3306/TaskGoat?...` | JDBC connection URL |
-| `DB_USER` | `user` | `user` | Database username |
-| `DB_PASSWORD` | `user` | `user` | Database password |
-| `PORT` | `8080` | `8080` | Container app port |
+| `APP_PORT` | N/A | `80` | Host port exposed for the API |
+| `PORT` | `8080` | `8080` | Application port inside the container |
+| `DB_NAME` | `TaskGoat` | `TaskGoat` | MySQL database name |
+| `DB_URL` | `jdbc:mysql://localhost:3306/TaskGoat?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC` | Built from `DB_NAME` | JDBC connection URL |
+| `DB_USER` | `user` | `user` | MySQL application username |
+| `DB_PASSWORD` | `user` | `change-me` | MySQL application password; replace before deployment |
+| `DB_ROOT_PASSWORD` | N/A | `change-me` | MySQL root password; replace before deployment |
+
+For local Maven runs, Spring Boot uses the localhost JDBC URL and credentials shown in [application.properties](src/main/resources/application.properties) unless you set `DB_URL`, `DB_USER`, or `DB_PASSWORD` in the process environment.
 
 ## API Endpoints
 
