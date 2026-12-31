@@ -18,6 +18,7 @@ public class Task {
     private String description;
     // This will work as a way of gamification
     // The amount of grass blades is how much the task is valued
+    // I will add a feature later where you can redeem grass blades
     private int grassBlades;
 
     // Status tracking
